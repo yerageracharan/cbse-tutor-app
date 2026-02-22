@@ -8,6 +8,8 @@ import { useStore } from '../hooks/useStore';
 
 type ViewMode = 'library' | 'pdf';
 
+// Local PDFs are served natively using react-pdf
+
 export function PDFViewer() {
     const state = useStore();
     const [numPages, setNumPages] = useState<number>(0);
@@ -15,7 +17,6 @@ export function PDFViewer() {
     const [scale, setScale] = useState(1.0);
     const [viewMode, setViewMode] = useState<ViewMode>('library');
     const [ncertTab, setNcertTab] = useState<'physics' | 'chemistry'>('physics');
-    const [pdfError, setPdfError] = useState(false);
     const fileInputRef = useRef<HTMLInputElement>(null);
 
     const filteredChapters = NCERT_CHAPTERS.filter(c => c.subject === ncertTab);
@@ -23,15 +24,11 @@ export function PDFViewer() {
     function onDocLoad({ numPages }: { numPages: number }) {
         setNumPages(numPages);
         setCurrentPage(1);
-        setPdfError(false);
     }
 
     function openNCERTChapter(url: string) {
-        setPdfError(false);
         setState({ pdfUrl: url, pdfFile: null });
         setViewMode('pdf');
-        setCurrentPage(1);
-        setNumPages(0);
     }
 
     function openChapterExternal(ncertUrl: string) {
@@ -46,7 +43,6 @@ export function PDFViewer() {
         setViewMode('pdf');
         setCurrentPage(1);
         setNumPages(0);
-        setPdfError(false);
     }
 
     const pdfSource = state.pdfUrl;
@@ -73,6 +69,7 @@ export function PDFViewer() {
                     ref={fileInputRef}
                     type="file"
                     accept=".pdf"
+                    aria-label="Open PDF file"
                     style={{ display: 'none' }}
                     onChange={handleFileOpen}
                 />
@@ -80,6 +77,7 @@ export function PDFViewer() {
                     📂 Open PDF
                 </button>
 
+                {/* Page controls */}
                 {viewMode === 'pdf' && pdfSource && (
                     <>
                         <div className="pdf-page-controls">
@@ -105,7 +103,6 @@ export function PDFViewer() {
             {/* NCERT Library View */}
             {viewMode === 'library' && (
                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-                    {/* Subject tabs */}
                     <div style={{ display: 'flex', gap: 0, borderBottom: '1px solid var(--border)', flexShrink: 0 }}>
                         <button
                             className={`sidebar-tab ${ncertTab === 'physics' ? 'active-phy' : ''}`}
@@ -154,23 +151,15 @@ export function PDFViewer() {
 
             {/* PDF Viewer */}
             {viewMode === 'pdf' && (
-                <div className="pdf-container">
+                <div className="pdf-container" style={{ padding: 0 }}>
                     {pdfSource ? (
-                        pdfError ? (
-                            <div className="pdf-placeholder">
-                                <div className="pdf-placeholder-icon">⚠️</div>
-                                <h3>Couldn't load PDF in viewer</h3>
-                                <p>NCERT's server may block direct embedding. Click the ↗ NCERT button to open it on their website instead.</p>
-                                <button className="btn btn-primary" onClick={() => setViewMode('library')}>← Back to Library</button>
-                            </div>
-                        ) : (
+                        <div style={{ overflow: 'auto', width: '100%', height: '100%', display: 'flex', alignItems: 'flex-start', justifyContent: 'center', padding: '20px', background: '#1a1a1a' }}>
                             <Document
                                 file={pdfSource}
                                 onLoadSuccess={onDocLoad}
-                                onLoadError={() => { setPdfError(true); }}
                                 loading={
                                     <div className="pdf-placeholder">
-                                        <div className="pdf-placeholder-icon" style={{ animation: 'pulse 1s infinite' }}>📄</div>
+                                        <div className="pdf-placeholder-icon">📄</div>
                                         <p>Loading PDF…</p>
                                     </div>
                                 }
@@ -182,12 +171,12 @@ export function PDFViewer() {
                                     renderAnnotationLayer={true}
                                 />
                             </Document>
-                        )
+                        </div>
                     ) : (
                         <div className="pdf-placeholder">
                             <div className="pdf-placeholder-icon">📄</div>
                             <h3>No PDF open</h3>
-                            <p>Go to NCERT Library and open a chapter, or click "Open PDF" to load your own file.</p>
+                            <p>Open a chapter from the NCERT Library, or click "Open PDF" to load your own file.</p>
                         </div>
                     )}
                 </div>

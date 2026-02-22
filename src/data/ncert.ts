@@ -19,7 +19,7 @@ export const NCERT_CHAPTERS: NCERTChapter[] = [
         subject: 'physics',
         chapter: 10,
         title: 'Light — Reflection & Refraction',
-        pdfUrl: 'https://ncert.nic.in/textbook/pdf/jesc110.pdf',
+        pdfUrl: '/ncert/physics/ch10.pdf',
         ncertUrl: 'https://ncert.nic.in/textbook.php?jesc1=10-14',
     },
     {
@@ -27,7 +27,7 @@ export const NCERT_CHAPTERS: NCERTChapter[] = [
         subject: 'physics',
         chapter: 11,
         title: 'Human Eye & Colourful World',
-        pdfUrl: 'https://ncert.nic.in/textbook/pdf/jesc111.pdf',
+        pdfUrl: '/ncert/physics/ch11.pdf',
         ncertUrl: 'https://ncert.nic.in/textbook.php?jesc1=10-14',
     },
     {
@@ -35,7 +35,7 @@ export const NCERT_CHAPTERS: NCERTChapter[] = [
         subject: 'physics',
         chapter: 12,
         title: 'Electricity',
-        pdfUrl: 'https://ncert.nic.in/textbook/pdf/jesc112.pdf',
+        pdfUrl: '/ncert/physics/ch12.pdf',
         ncertUrl: 'https://ncert.nic.in/textbook.php?jesc1=10-14',
     },
     {
@@ -43,7 +43,7 @@ export const NCERT_CHAPTERS: NCERTChapter[] = [
         subject: 'physics',
         chapter: 13,
         title: 'Magnetic Effects of Electric Current',
-        pdfUrl: 'https://ncert.nic.in/textbook/pdf/jesc113.pdf',
+        pdfUrl: '/ncert/physics/ch13.pdf',
         ncertUrl: 'https://ncert.nic.in/textbook.php?jesc1=10-14',
     },
     {
@@ -51,7 +51,7 @@ export const NCERT_CHAPTERS: NCERTChapter[] = [
         subject: 'physics',
         chapter: 14,
         title: 'Sources of Energy',
-        pdfUrl: 'https://ncert.nic.in/textbook/pdf/jesc114.pdf',
+        pdfUrl: '/ncert/physics/ch14.pdf',
         ncertUrl: 'https://ncert.nic.in/textbook.php?jesc1=10-14',
     },
 
@@ -61,7 +61,7 @@ export const NCERT_CHAPTERS: NCERTChapter[] = [
         subject: 'chemistry',
         chapter: 1,
         title: 'Chemical Reactions & Equations',
-        pdfUrl: 'https://ncert.nic.in/textbook/pdf/jesc101.pdf',
+        pdfUrl: '/ncert/chemistry/ch1.pdf',
         ncertUrl: 'https://ncert.nic.in/textbook.php?jesc1=1-9',
     },
     {
@@ -69,7 +69,7 @@ export const NCERT_CHAPTERS: NCERTChapter[] = [
         subject: 'chemistry',
         chapter: 2,
         title: 'Acids, Bases & Salts',
-        pdfUrl: 'https://ncert.nic.in/textbook/pdf/jesc102.pdf',
+        pdfUrl: '/ncert/chemistry/ch2.pdf',
         ncertUrl: 'https://ncert.nic.in/textbook.php?jesc1=1-9',
     },
     {
@@ -77,7 +77,7 @@ export const NCERT_CHAPTERS: NCERTChapter[] = [
         subject: 'chemistry',
         chapter: 3,
         title: 'Metals & Non-metals',
-        pdfUrl: 'https://ncert.nic.in/textbook/pdf/jesc103.pdf',
+        pdfUrl: '/ncert/chemistry/ch3.pdf',
         ncertUrl: 'https://ncert.nic.in/textbook.php?jesc1=1-9',
     },
     {
@@ -85,7 +85,7 @@ export const NCERT_CHAPTERS: NCERTChapter[] = [
         subject: 'chemistry',
         chapter: 4,
         title: 'Carbon & its Compounds',
-        pdfUrl: 'https://ncert.nic.in/textbook/pdf/jesc104.pdf',
+        pdfUrl: '/ncert/chemistry/ch4.pdf',
         ncertUrl: 'https://ncert.nic.in/textbook.php?jesc1=1-9',
     },
     {
@@ -93,7 +93,7 @@ export const NCERT_CHAPTERS: NCERTChapter[] = [
         subject: 'chemistry',
         chapter: 5,
         title: 'Periodic Classification of Elements',
-        pdfUrl: 'https://ncert.nic.in/textbook/pdf/jesc105.pdf',
+        pdfUrl: '/ncert/chemistry/ch5.pdf',
         ncertUrl: 'https://ncert.nic.in/textbook.php?jesc1=1-9',
     },
 ];
